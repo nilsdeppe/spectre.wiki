@@ -1,0 +1,1 @@
+Collection of various SpECTRE-related things that shouldn't go in the repo but I find useful.
