@@ -5,3 +5,7 @@ finite element method for hyperbolic conservation laws](https://ac.els-cdn.com/S
 
 ## Cauchy Characteristic Matching
 - [Living Review](https://link.springer.com/content/pdf/10.12942%2Flrr-2009-3.pdf)
+
+## GRMHD
+- [Living Review](https://link.springer.com/content/pdf/10.12942%2Flrr-2008-7.pdf)
+- [Eulderink and Mellema](https://arxiv.org/pdf/astro-ph/9411056.pdf)
