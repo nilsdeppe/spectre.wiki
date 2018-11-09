@@ -1,0 +1,2 @@
+## Limiting:
+- https://ac.els-cdn.com/S0021999117305004/1-s2.0-S0021999117305004-main.pdf?_tid=1a182ca7-de68-44cf-92a3-62a39e760916&acdnat=1541715947_8ada3c249d1274b0a324ce1d7e400c6f (A new troubled-cell indicator for discontinuous Galerkin methods for hyperbolic conservation laws by Guosheng Fu, Chi-Wang Shu)
