@@ -9,3 +9,4 @@ finite element method for hyperbolic conservation laws](https://ac.els-cdn.com/S
 ## GRMHD
 - [Living Review](https://link.springer.com/content/pdf/10.12942%2Flrr-2008-7.pdf)
 - [Eulderink and Mellema](https://arxiv.org/pdf/astro-ph/9411056.pdf)
+- [Original Valencia Paper](https://arxiv.org/pdf/gr-qc/9912054v1.pdf)
