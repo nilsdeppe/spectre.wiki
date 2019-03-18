@@ -121,4 +121,19 @@ wget http://portal.nersc.gov/project/visit/releases/2.13.3/visit2.13.3.tar.gz
 ```
 cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install -D CMAKE_BUILD_TYPE=Release -D CMAKE_C_COMPILER=gcc -D CMAKE_CXX_COMPILER=g++ -D VISIT_PARALLEL=ON -D VISIT_PYTHON_SCRIPTING=ON -D VISIT_MPI_COMPILER=/usr/local/OpenMPI/2.0.1/bin/mpicxx -D VISIT_SERVER_COMPONENTS_ONLY=ON ../src
 ```
+
+```
+cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
+  -D CMAKE_BUILD_TYPE=Release \
+  -D CMAKE_C_COMPILER=gcc -D CMAKE_CXX_COMPILER=g++ \
+  -D VISIT_PARALLEL=ON -D VISIT_PYTHON_SCRIPTING=ON \
+  -D VISIT_MPI_COMPILER=/usr/local/OpenMPI/2.0.1/bin/mpicxx \
+  -D VISIT_SERVER_COMPONENTS_ONLY=ON -D VISIT_VTK_DIR=/home/nils/visit/install \
+  -D VISIT_HDF5_DIR=/usr/local/HDF5/1.8.17/ \
+  -D VISIT_MESA_DIR=/home/nils/visit/install \
+  -D VISIT_USE_X=OFF \
+  -D VISIT_XDMF_DIR=/home/nils/visit/install \
+  -D VISIT_BOOST_DIR=/usr/local/boost/1.65.0-gcc-6.4.0/ \
+  -D VISIT_PYTHON_DIR=/home/nils/anaconda-3.6.3 ../src
+```
 Need to figure out how to configure 3rd party libs.
