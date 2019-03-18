@@ -77,7 +77,10 @@ then run:
 ```
 make install
 ```
-## Building VTK
+
+## Building VisIt
+
+### Building VTK
 [VTK]() is the backend which does a lot of the rendering work for ParaView and VisIt.
 As of this writing VisIt 2.13.3 is the latest stable version and requires VTK version
 6.1.0 which can be downloaded from
@@ -114,7 +117,7 @@ make install
 ```
 to install the VTK libraries into the `CMAKE_INSTALL_PREFIX` directory.
 
-## Building VisIt
+### Building VisIt
 
 Info: https://www.visitusers.org/index.php?title=VisIt_CMake_Build_System
 
