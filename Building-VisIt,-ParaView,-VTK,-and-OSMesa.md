@@ -51,7 +51,11 @@ git clone https://gitlab.kitware.com/paraview/paraview.git
 cd paraview && git checkout v5.6.0
 git submodule update --init --recursive
 ```
-To build ParaView for offscreen rendering run:
+To build ParaView for offscreen rendering you'll need the modules:
+```
+module purge && module load gcc/5.3.0 hdf5/1.8.17 cmake/3.9.4 python/anaconda2-4.1.1
+```
+To build, run:
 ```
 mkdir build && cd ./build
 cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
