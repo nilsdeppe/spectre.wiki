@@ -38,9 +38,14 @@ to install into the `prefix` directory.
 
 ## Building ParaView
 
-[ParaView]() only depends on OSMesa, by default it will compile the correct
-VTK library itself. First clone and checkout the version of ParaView you wish
-to build. For example, if you wish to build version `5.6.0` then run:
+[ParaView](https://www.paraview.org/) only depends on OSMesa,
+by default it will compile the correct
+VTK library itself. This guide is based on the ParaView guides
+found
+[here](https://www.paraview.org/Wiki/ParaView/ParaView_And_Mesa_3D)
+and [here](https://www.paraview.org/Wiki/ParaView:Build_And_Install).
+First clone and checkout the version of ParaView you wish to build.
+For example, if you wish to build version `5.6.0` then run:
 ```
 git clone https://gitlab.kitware.com/paraview/paraview.git
 cd paraview && git checkout v5.6.0
