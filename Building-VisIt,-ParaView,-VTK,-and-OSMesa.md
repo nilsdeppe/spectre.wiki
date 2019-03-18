@@ -16,8 +16,9 @@ module purge && module load gcc/5.3.0
   --disable-va --disable-xvmc --disable-vdpau \
   --enable-shared-glapi --disable-texture-float \
   --enable-llvm --disable-llvm-shared-libs --with-gallium-drivers=swrast,swr \
-  --disable-dri --with-dri-drivers= --disable-egl --with-egl-platforms= --disable-gbm \
-  --disable-glx --disable-osmesa --enable-gallium-osmesa \
+  --disable-dri --with-dri-drivers= --disable-egl --with-egl-platforms= \
+  --disable-gbm --disable-glx \
+  --disable-osmesa --enable-gallium-osmesa \
   --with-llvm-prefix=/usr/local/llvm/5.0.1/
 ```
 The installation prefix `--prefix` must be changed according to where you would like OSMesa to be installed. The LLVM prefix is necessary to tell OSMesa where to locate the LLVM libraries. Do not not the corresponding LLVM module.
