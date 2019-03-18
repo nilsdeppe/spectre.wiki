@@ -112,6 +112,8 @@ to install the VTK libraries into the `CMAKE_INSTALL_PREFIX` directory.
 
 ## Building VisIt
 
+Info: https://www.visitusers.org/index.php?title=VisIt_CMake_Build_System
+
 ```
 wget http://portal.nersc.gov/project/visit/releases/2.13.3/visit2.13.3.tar.gz
 ```
