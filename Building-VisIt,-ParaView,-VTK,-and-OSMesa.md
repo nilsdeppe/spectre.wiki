@@ -53,7 +53,8 @@ git submodule update --init --recursive
 ```
 To build ParaView for offscreen rendering you'll need the modules:
 ```
-module purge && module load gcc/5.3.0 hdf5/1.8.17 cmake/3.9.4 python/anaconda2-4.1.1
+module purge && module load gcc/5.3.0 hdf5/1.8.17 cmake/3.9.4
+module load python/anaconda2-4.1.1 openmpi/2.0.1
 ```
 To build, run:
 ```
