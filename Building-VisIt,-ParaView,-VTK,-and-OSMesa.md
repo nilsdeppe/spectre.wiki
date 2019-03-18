@@ -136,4 +136,7 @@ cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
   -D VISIT_BOOST_DIR=/usr/local/boost/1.65.0-gcc-6.4.0/ \
   -D VISIT_PYTHON_DIR=/home/nils/anaconda-3.6.3 ../src
 ```
+
+Without an update to ParaView to support the officially released XDMF2 library we need to check out commit `458d0e0d9b9f185be90dc578c7a69e7736b1d631` (I think, need to test).
+
 Need to figure out how to configure 3rd party libs.
