@@ -1,8 +1,11 @@
 In order to make 3d visualization of SpECTRE data one must use VisIt or ParaView. Some support for the yt-project exists, though they are not yet able to handle general unstructured hexahedron or higher-order hexahedral elements.
 
+The ParaView and OSMesa instructions are based on the ParaView documentation
+[here](https://www.paraview.org/Wiki/ParaView/ParaView_And_Mesa_3D).
+
 ## Building OSMesa
 
-OSMesa (off-screen Mesa) is used by both ParaView and VisIt for off-screen rendering, which is the standard for visualizing large data sets on HPC systems. Unfortunately installing OSMesa can be tricky. These instructions allow installation of OSMesa on the Wheeler supercomputer located at Caltech. First OSMesa 17.3.3 must be downloaded using:
+[OSMesa](https://www.mesa3d.org/osmesa.html) (off-screen Mesa) is used by both ParaView and VisIt for off-screen rendering, which is the standard for visualizing large data sets on HPC systems. Unfortunately installing OSMesa can be tricky. These instructions allow installation of OSMesa on the Wheeler supercomputer located at Caltech. First OSMesa 17.3.3 must be downloaded using:
 ```
 wget ftp://ftp.freedesktop.org/pub/mesa/mesa-17.3.3.tar.gz
 ```
