@@ -72,3 +72,43 @@ If everything built correctly run
 make install
 ```
 to install the VTK libraries into the `CMAKE_INSTALL_PREFIX` directory.
+
+## Building ParaView
+
+[ParaView]() only depends on OSMesa, by default it will compile the correct
+VTK library itself. First clone and checkout the version of ParaView you wish
+to build. For example, if you wish to build version `5.6.0` then run:
+```
+git clone https://gitlab.kitware.com/paraview/paraview.git
+cd paraview && git checkout v5.6.0
+git submodule update --init --recursive
+```
+To build ParaView for offscreen rendering run:
+```
+mkdir build && cd ./build
+cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
+  -D CMAKE_BUILD_TYPE=Release \
+  -D CMAKE_C_COMPILER=gcc -D CMAKE_CXX_COMPILER=g++ \
+  -D PARAVIEW_BUILD_QT_GUI=OFF -D VTK_USE_X=OFF \
+  -D OPENGL_INCLUDE_DIR=IGNORE \
+  -D OPENGL_gl_LIBRARY=IGNORE \
+  -D OSMESA_INCLUDE_DIR=/home/nils/visit/install/include \
+  -D OSMESA_LIBRARY=/home/nils/visit/install/lib/libOSMesa.so \
+  -D VTK_OPENGL_HAS_OSMESA=ON -D VTK_DEFAULT_RENDER_WINDOW_OFFSCREEN=ON \
+  -D BUILD_SHARED_LIBS=ON -D BUILD_TESTING=OFF \
+  -D PARAVIEW_USE_MPI=ON -D PARAVIEW_ENABLE_PYTHON=ON ..
+make -j10
+```
+Note that you must update the `CMAKE_INSTALL_PREFIX` as well as the `OSMESA_INCLUDE_DIR`
+and `OSMESA_LIBRARY` to point to the correct paths. If everything compiled successfully
+then run:
+```
+make install
+```
+
+## Building VisIt
+
+```
+wget http://portal.nersc.gov/project/visit/releases/2.13.3/visit2.13.3.tar.gz
+```
+
