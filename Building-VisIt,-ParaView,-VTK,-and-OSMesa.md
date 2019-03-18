@@ -35,3 +35,40 @@ and if OSMesa builds successfully run
 make install
 ```
 to install into the `prefix` directory.
+
+## Building VTK
+[VTK]() is the backend which does a lot of the rendering work for ParaView and VisIt.
+As of this writing VisIt 2.13.3 is the latest stable version and requires VTK version
+6.1.0 which can be downloaded from
+[GitHub](https://github.com/Kitware/VTK/archive/v6.1.0.tar.gz). To build VTK run:
+```
+wget https://github.com/Kitware/VTK/archive/v6.1.0.tar.gz
+```
+followed by
+```
+tar xzf v6.1.0.tar.gz && cd VTK-6.1.0 && mkdir build && cd build
+```
+The only module loaded on Wheeler should be `gcc/5.3.0`:
+```
+module purge && module load gcc/5.3.0
+```
+Finally, the CMake command is:
+```
+cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
+  -D CMAKE_BUILD_TYPE=Release \
+  -D CMAKE_C_COMPILER=gcc -D CMAKE_CXX_COMPILER=g++ \
+  -D VTK_USE_X=OFF \
+  -D OSMESA_INCLUDE_DIR=/home/nils/visit/install/include \
+  -D OSMESA_LIBRARY=/home/nils/visit/install/lib/libOSMesa.so \
+  -D VTK_OPENGL_HAS_OSMESA=ON ..
+```
+Note that you must adjust the `CMAKE_INSTALL_PREFIX`, `OSMESA_INCLUDE_DIR`, and
+`OSMESA_LIBRARY` for your setup. To build VTK run
+```
+make -j10
+```
+If everything built correctly run
+```
+make install
+```
+to install the VTK libraries into the `CMAKE_INSTALL_PREFIX` directory.
