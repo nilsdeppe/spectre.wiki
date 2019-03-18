@@ -116,3 +116,7 @@ to install the VTK libraries into the `CMAKE_INSTALL_PREFIX` directory.
 wget http://portal.nersc.gov/project/visit/releases/2.13.3/visit2.13.3.tar.gz
 ```
 
+```
+cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install -D CMAKE_BUILD_TYPE=Release -D CMAKE_C_COMPILER=gcc -D CMAKE_CXX_COMPILER=g++ -D VISIT_PARALLEL=ON -D VISIT_PYTHON_SCRIPTING=ON -D VISIT_MPI_COMPILER=/usr/local/OpenMPI/2.0.1/bin/mpicxx -D VISIT_SERVER_COMPONENTS_ONLY=ON ../src
+```
+Need to figure out how to configure 3rd party libs.
