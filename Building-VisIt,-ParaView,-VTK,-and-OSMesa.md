@@ -69,7 +69,7 @@ cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
   -D VTK_OPENGL_HAS_OSMESA=ON -D VTK_DEFAULT_RENDER_WINDOW_OFFSCREEN=ON \
   -D BUILD_SHARED_LIBS=ON -D BUILD_TESTING=OFF \
   -D PARAVIEW_USE_MPI=ON -D PARAVIEW_ENABLE_PYTHON=ON \
-  -D CMAKE_INSTALL_RPATH=/usr/local/gcc/5.3.0/lib64:/usr/local/osmesa/17.3.3/lib:/usr/local/HDF5/1.8.17/lib:/usr/local/OpenMPI/2.0.1/lib/openmpi:/usr/local/OpenMPI/2.0.1/lib:/usr/local/osmesa/17.3.3/lib \
+  -D CMAKE_INSTALL_RPATH=/usr/local/gcc/5.3.0/lib64:/usr/local/osmesa/17.3.3/lib:/usr/local/HDF5/1.8.17/lib:/usr/local/OpenMPI/2.0.1/lib/openmpi:/usr/local/OpenMPI/2.0.1/lib \
   ..
 make -j10
 ```
