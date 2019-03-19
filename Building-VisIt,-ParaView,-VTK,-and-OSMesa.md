@@ -53,8 +53,7 @@ git submodule update --init --recursive
 ```
 To build ParaView for offscreen rendering you'll need the modules:
 ```
-module purge && module load gcc/5.3.0 hdf5/1.8.17 cmake/3.9.4
-module load python/anaconda2-4.1.1 openmpi/2.0.1
+module purge && module load gcc/5.3.0 hdf5/1.8.17 cmake/3.9.4 openmpi/2.0.1
 ```
 To build, run:
 ```
@@ -65,16 +64,20 @@ cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
   -D PARAVIEW_BUILD_QT_GUI=OFF -D VTK_USE_X=OFF \
   -D OPENGL_INCLUDE_DIR=IGNORE \
   -D OPENGL_gl_LIBRARY=IGNORE \
-  -D OSMESA_INCLUDE_DIR=/home/nils/visit/install/include \
-  -D OSMESA_LIBRARY=/home/nils/visit/install/lib/libOSMesa.so \
+  -D OSMESA_INCLUDE_DIR=/usr/local/osmesa/17.3.3/include \
+  -D OSMESA_LIBRARY=/home/usr/local/osmesa/17.3.3//lib/libOSMesa.so \
   -D VTK_OPENGL_HAS_OSMESA=ON -D VTK_DEFAULT_RENDER_WINDOW_OFFSCREEN=ON \
   -D BUILD_SHARED_LIBS=ON -D BUILD_TESTING=OFF \
-  -D PARAVIEW_USE_MPI=ON -D PARAVIEW_ENABLE_PYTHON=ON ..
+  -D PARAVIEW_USE_MPI=ON -D PARAVIEW_ENABLE_PYTHON=ON \
+  -D CMAKE_INSTALL_RPATH=/usr/local/gcc/5.3.0/lib64:/usr/local/osmesa/17.3.3/lib:/usr/local/HDF5/1.8.17/lib:/usr/local/OpenMPI/2.0.1/lib/openmpi:/usr/local/OpenMPI/2.0.1/lib:/usr/local/osmesa/17.3.3/lib \
+  ..
 make -j10
 ```
-Note that you must update the `CMAKE_INSTALL_PREFIX` as well as the `OSMESA_INCLUDE_DIR`
-and `OSMESA_LIBRARY` to point to the correct paths. If everything compiled successfully
-then run:
+Note that you must update the `CMAKE_INSTALL_PREFIX`, the `OSMESA_INCLUDE_DIR`,
+the `OSMESA_LIBRARY`, and the `CMAKE_INSTALL_RPATH` to point to the correct paths.
+The variable `CMAKE_INSTALL_RPATH` is set so that you do not need to load all 
+the dependencies explicitly but can later just load the `paraview/5.6.0` module.
+If everything compiled successfully then run:
 ```
 make install
 ```
