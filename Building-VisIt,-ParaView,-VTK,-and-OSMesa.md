@@ -14,7 +14,7 @@ To build OSMesa use:
 module purge && module load gcc/5.3.0
 
 ./configure \
-  --prefix=/home/nils/visit/install \
+  --prefix=/usr/local/osmesa/17.3.3 \
   --enable-opengl --disable-gles1 --disable-gles2 \
   --disable-va --disable-xvmc --disable-vdpau \
   --enable-shared-glapi --disable-texture-float \
@@ -79,7 +79,7 @@ The variable `CMAKE_INSTALL_RPATH` is set so that you do not need to load all
 the dependencies explicitly but can later just load the `paraview/5.6.0` module.
 If everything compiled successfully then run:
 ```
-make install
+make install -j10
 ```
 
 ## Building VisIt
