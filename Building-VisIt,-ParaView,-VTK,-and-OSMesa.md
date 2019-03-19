@@ -24,7 +24,7 @@ module purge && module load gcc/5.3.0
   --disable-osmesa --enable-gallium-osmesa \
   --with-llvm-prefix=/usr/local/llvm/5.0.1/
 ```
-The installation prefix `--prefix` must be changed according to where you would like OSMesa to be installed. The LLVM prefix is necessary to tell OSMesa where to locate the LLVM libraries. Do not not the corresponding LLVM module.
+The installation prefix `--prefix` must be changed according to where you would like OSMesa to be installed. The LLVM prefix is necessary to tell OSMesa where to locate the LLVM libraries. Do not load the corresponding LLVM module.
 
 Once configuration is complete run:
 ```
@@ -58,14 +58,14 @@ module purge && module load gcc/5.3.0 hdf5/1.8.17 cmake/3.9.4 openmpi/2.0.1
 To build, run:
 ```
 mkdir build && cd ./build
-cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
+cmake -D CMAKE_INSTALL_PREFIX=/usr/local/paraview/5.6.0 \
   -D CMAKE_BUILD_TYPE=Release \
   -D CMAKE_C_COMPILER=gcc -D CMAKE_CXX_COMPILER=g++ \
   -D PARAVIEW_BUILD_QT_GUI=OFF -D VTK_USE_X=OFF \
   -D OPENGL_INCLUDE_DIR=IGNORE \
   -D OPENGL_gl_LIBRARY=IGNORE \
   -D OSMESA_INCLUDE_DIR=/usr/local/osmesa/17.3.3/include \
-  -D OSMESA_LIBRARY=/home/usr/local/osmesa/17.3.3//lib/libOSMesa.so \
+  -D OSMESA_LIBRARY=/home/usr/local/osmesa/17.3.3/lib/libOSMesa.so \
   -D VTK_OPENGL_HAS_OSMESA=ON -D VTK_DEFAULT_RENDER_WINDOW_OFFSCREEN=ON \
   -D BUILD_SHARED_LIBS=ON -D BUILD_TESTING=OFF \
   -D PARAVIEW_USE_MPI=ON -D PARAVIEW_ENABLE_PYTHON=ON \
