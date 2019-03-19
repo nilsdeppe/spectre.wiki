@@ -144,3 +144,14 @@ cmake -D CMAKE_INSTALL_PREFIX=/home/nils/visit/install \
 Without an update to ParaView to support the officially released XDMF2 library we need to check out commit `458d0e0d9b9f185be90dc578c7a69e7736b1d631` (I think, need to test).
 
 Need to figure out how to configure 3rd party libs.
+
+
+
+
+
+
+```
+Currently Loaded Modulefiles:
+  1) gcc/5.3.0                3) cmake/3.9.4              5) openmpi/2.0.1
+  2) hdf5/1.8.17              4) python/anaconda2-4.1.1   6) paraview/5.6.0
+```
