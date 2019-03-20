@@ -82,6 +82,12 @@ If everything compiled successfully then run:
 make install -j10
 ```
 
+### Using ParaView remotely
+
+```
+ssh -L11111:wheeler:11111 wheeler
+```
+
 ## Building VisIt
 
 ### Building VTK
