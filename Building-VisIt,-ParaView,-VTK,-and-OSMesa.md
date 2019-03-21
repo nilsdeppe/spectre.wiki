@@ -82,7 +82,23 @@ If everything compiled successfully then run:
 make install -j10
 ```
 
+#### Threading with OpenMP
+
+You can enabling threading in addition to OpenMP by setting the CMake flag
+```
+VTK_SMP_IMPLEMENTATION_TYPE=OpenMP
+```
+The number of threads is controlled in the usual manner with the environment
+variable `OMP_NUM_THREADS`. Threading in VTK filters has been available since
+VTK version 6.1. Threading has the advantage that memory is shared between
+different threads, thus reducing the overall memory footprint and the amount
+of communication necessary through the MPI layer.
+
 ### Using ParaView remotely
+
+ParaView supports remote visualization where the actual rendering and heavy lifting
+is done on one or more compute nodes on a large HPC system. This avoids having to copy
+data to a local machine, which might not even be possible for large data sets.
 
 ```
 ssh -L11111:wheeler:11111 wheeler
